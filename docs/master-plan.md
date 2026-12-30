@@ -1,6 +1,6 @@
 # Project Hub: master plan
 
-Version 2, 30 December 2026. This version adds the way of working, the new positions and the AI interview. The working prototype and its functional guide show the screens. This file says what to build, how, and in what order.
+Version 3, 30 December 2026. This version sets the PO / BA's time, narrows when the AI Architect joins, and uses the course's own limits for the way of working. The working prototype and its functional guide show the screens. This file says what to build, how, and in what order.
 
 **How to read the labels**
 
@@ -191,15 +191,15 @@ build weeks      = hours of the slowest skill / (people in that skill x weekly h
 |---|---|---|
 | PO / BA (product owner / business analyst) | Owns the goal and the spec, and decides what gets built next | Every build |
 | AI quality engineer | Writes examples of right and wrong answers, and measures the AI's results | Builds with an AI piece |
-| AI Architect | Chooses the models, how data reaches them, and the limits on cost and security | Only when an AI piece is new, or several AI pieces work together |
+| AI Architect | Chooses the models, how data reaches them, and the limits on cost and security | Only when an AI piece is New, or when several AI pieces work together and at least one of them isn't Proven |
+
+**Decided (30 December 2026):** the PO / BA gets 20% of a person's time, also in builds shorter than three months. That is about six hours a week.
 
 **Proposed starting values,** not checked against real projects:
 
-- **PO / BA and AI quality engineer:** 20% of a person's time each, or 10% when the build is shorter than three months.
+- **AI quality engineer:** 20% of a person's time, or 10% when the build is shorter than three months.
 - **AI Architect:** takes the Architect's place in discovery, then stays at 10% during the build.
 - **Prices until real rates exist:** PO / BA as Sr PMO, and AI quality engineer as Sr QA Automation. The AI Architect has no suggested rate yet.
-
-At 10%, a PO / BA has about three hours a week. That is enough to decide, but not to write the whole spec, so a senior developer shares that work.
 
 ### Way of working
 
@@ -216,13 +216,13 @@ At 10%, a PO / BA has about three hours a week. That is enough to decide, but no
 | Spec ambiguity: is "done" clear? | Written rules exist | Nobody can say yet |
 | Reversibility: what does undoing cost? | Permanent | Undone in minutes |
 
-**2. Read the suggestions.** Code calculates them; AI does not. **The limits below are proposed.** They were inferred from the course, whose exact borders were not available, so they belong in Admin settings.
+**2. Read the suggestions.** Code calculates them; AI does not. The limits below come from the course's own matrices. Keep them in Admin settings, because they haven't been tested on Project Hub's projects.
 
-| Suggestion | Options | Proposed limits |
+| Suggestion | Options | Limits |
 |---|---|---|
-| Team | Squad, partnership or builders | Squad if blast radius is 4 or more, or breadth is 2 or less. Builders if blast radius is 2 or less and breadth is 4 or more. Otherwise partnership |
+| Team | Squad, partnership or builders | Squad if breadth is 2 or less, or blast radius is 5. Otherwise partnership if breadth is 3 or blast radius is 4. Builders in the rest |
 | Collaboration | Sequential, parallel or co-authoring | Sequential if coupling is 3 or less and urgency is 2 or less. Otherwise parallel if coupling is 2 or less, and co-authoring if it is higher |
-| Process | What guides the building: prompts, mockups, a spec, behavior cases or tests | Ambiguity 3: behavior cases. Ambiguity 1 or 2: mockups if reversibility is 3 or more, otherwise tests first. Ambiguity 4 or 5: prompts if reversibility is 4 or more, otherwise a spec |
+| Process | What guides the building: prompts, mockups, a spec, behavior cases or tests | Ambiguity 3: behavior cases. Ambiguity 1 or 2: mockups if reversibility is 4 or more, otherwise tests first. Ambiguity 4 or 5: prompts if reversibility is 4 or more, otherwise a spec |
 | AI's role | AI decides, AI proposes, or people decide | People decide if blast radius is 4 or more, or reversibility is 2 or less. AI decides if blast radius is 2 or less and reversibility is 4 or more. Otherwise AI proposes and a person approves |
 
 A suggestion starts a conversation. Pre-sales can choose something else and note why. **Proposed:** no suggestion changes hours, weeks or price by itself.
@@ -714,7 +714,7 @@ At least two people should hold the Admin role, so the catalog never depends on 
 | Which management percentage is right? The prototype adds 30% in the first range but 15% for project management in scenarios | Phase 4 | Compare both with finished projects |
 | Are the reuse factors and the 20% saving with AI right? | Phase 4 | Same check |
 | Should the 20% saving with AI also apply to testing? | Phase 4 | No, until finished projects confirm it |
-| What % and rates do the three AI positions get? | Phase 4 | Start with the values in section 5 |
+| What rates do the three positions get, and what % do the AI quality engineer and AI Architect get? | Phase 4 | Start with the values in section 5 |
 | Should connected pieces make the build longer? Today's formula assumes all pieces overlap. For the sample invoice project it gives 9 weeks, against about 22 if none overlap | Phase 4 | Yes. Set how much with finished projects |
 | Does a large quote need a second approval? | Phase 5 | Not at first |
 | Does a returned version expire? | Phase 5 | Yes, with a date set by Pre-sales |
@@ -723,7 +723,7 @@ At least two people should hold the Admin role, so the catalog never depends on 
 | Which Insights views to keep? | Phase 6 | Constellation, Shared pieces and Heatmap |
 | Which solution page design: large viewer, small strip or text only? | Phase 6 | Large viewer |
 | Is the chat confirmed, and for which roles? | Phase 7 | Clients first, reusing Guide me |
-| Are the limits behind the four suggestions right? | Phase 8 | Use the paper trial, and the course's exact borders if available |
+| Do the course's limits for the four suggestions suit these projects? | Phase 8 | Check them in the paper trial |
 | Which finished projects can be used for the paper trial? | Phase 8 | Three to five, of different sizes |
 | Should six extra checks adjust the suggestions? They cover missing skills, new pieces, compliance, testable results, data allowed for AI, and an approver who can judge | Phase 8 | Try the basic version first |
 | May suggestions change the estimate, such as weeks or the AI saving? | Phase 8 | Only when Pre-sales accepts each change |
