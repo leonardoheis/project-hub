@@ -1,6 +1,6 @@
 # Project Hub: master plan
 
-Version 1, 30 December 2026. The working prototype and its functional guide show the screens. This file says what to build, how, and in what order.
+Version 2, 30 December 2026. This version adds the way of working, the new positions and the AI interview. The working prototype and its functional guide show the screens. This file says what to build, how, and in what order.
 
 **How to read the labels**
 
@@ -76,7 +76,7 @@ The client rows are **Decided**. The Admin column follows the **prototype**.
 
 ```mermaid
 flowchart TB
-    A[1. Describe the need] --> B[2. Add context, answer up to 3 questions]
+    A[1. Describe the need] --> B[2. Add context, answer a few questions]
     B --> C[3. Confirm needs: Must or Should]
     C --> D[4. Compare ranked solutions]
     D --> E[5. Build the puzzle]
@@ -90,6 +90,8 @@ flowchart TB
 ```
 
 Steps 1 to 4 are called **Guide me**. A person can also start from an existing solution, from a template or from an empty puzzle. All four starts lead to the same puzzle.
+
+**A short AI interview in Guide me (Decided, 30 December 2026).** In step 2, the AI asks the client follow-up questions about their need only. It never asks about, or mentions, team, effort, dates of delivery or price. Section 11 has its rules.
 
 **When nothing fits (Decided).** If every result is weak, the page says "Nothing we've built covers this yet". It starts a puzzle with the known and new pieces, shows no size, and proposes a discovery phase. The missing need is counted for Admin.
 
@@ -108,7 +110,7 @@ Steps 1 to 4 are called **Guide me**. A person can also start from an existing s
 | Sign-in and access | Microsoft and Google login, invitations, roles, organizations | 1 |
 | Home | Introduces the product and leads to search or Guide me | 1 |
 | Solutions | Search, filters by type, challenge and status, chips by need, detail page with reusable pieces, likes | 1 |
-| Guide me | Free text, context, confirmed needs, ranked results, Solution DNA sliders | 1 |
+| Guide me | Free text, context, short AI interview, confirmed needs, ranked results, Solution DNA sliders | 1 |
 | Puzzle | Add, connect, undo, fill in details, add something not listed | 1 |
 | Idea Blueprint | Goal, scope, first user stories, open questions | 1 |
 | My projects | Saved projects, continue where you left off, send together | 1 |
@@ -118,6 +120,7 @@ Steps 1 to 4 are called **Guide me**. A person can also start from an existing s
 | Admin | Solutions, pieces, templates, rules, rates, calendar, notices, change log | 1 |
 | Connections and Insights | How solutions connect, heatmap, missing needs | 2 |
 | Pictures and video | Real media on solution pages, uploaded in Admin | 2 |
+| Way of working | A Pre-sales tab: AI interview, six scores, four suggestions, named owners with a light RACI | 2 |
 | AI chat | Do the same things by conversation | 2, likely |
 | Microsoft Project export | The plan as an XML file | Later |
 | Proposal document, margin and discount | A PDF or Word proposal, with price adjustments | Later |
@@ -162,7 +165,7 @@ Matching uses fixed rules, not AI. The figures below are Admin settings and are 
 
 **Decided:** the method mirrors the Pre-sales spreadsheet. Only Pre-sales and Admin see it.
 
-- **Rate cards.** Hourly rate per position. A position is a skill and a level: 10 skills at 3 levels, plus Entry level, which makes 31. Several cards can exist, for example one per client type.
+- **Rate cards.** Hourly rate per position. A position is a skill and a level: 10 skills at 3 levels, plus Entry level, which makes 31. Several cards can exist, for example one per client type. The new positions below are added to these.
 - **Calendar.** Working days per month and productive hours per day, 6 by default. Months can be added and past ones hidden.
 - **Positions in each piece.** Every line has a position, a % of time and days. People in a piece work at the same time, so a piece lasts as long as its longest line.
 
@@ -179,6 +182,59 @@ build weeks      = hours of the slowest skill / (people in that skill x weekly h
 - **Plan.** Discovery, Build and Stabilise. Discovery starts at 3 weeks. Stabilise is 20% to 25% of the build, with 2 weeks as a minimum.
 - **Every weeks figure says where it comes from**, and a typed value is marked as typed.
 - **"Cannot be estimated" is a real result.** It applies when details are missing or most pieces are new. It shows the reasons, never zero hours.
+
+### Positions for working with AI
+
+**Decided (30 December 2026):** the build team gains two positions, and a third joins only when needed. Discovery already has a PO / BA; the prototype's build scenarios don't.
+
+| Position | What it does | When it joins the build |
+|---|---|---|
+| PO / BA (product owner / business analyst) | Owns the goal and the spec, and decides what gets built next | Every build |
+| AI quality engineer | Writes examples of right and wrong answers, and measures the AI's results | Builds with an AI piece |
+| AI Architect | Chooses the models, how data reaches them, and the limits on cost and security | Only when an AI piece is new, or several AI pieces work together |
+
+**Proposed starting values,** not checked against real projects:
+
+- **PO / BA and AI quality engineer:** 20% of a person's time each, or 10% when the build is shorter than three months.
+- **AI Architect:** takes the Architect's place in discovery, then stays at 10% during the build.
+- **Prices until real rates exist:** PO / BA as Sr PMO, and AI quality engineer as Sr QA Automation. The AI Architect has no suggested rate yet.
+
+At 10%, a PO / BA has about three hours a week. That is enough to decide, but not to write the whole spec, so a senior developer shares that work.
+
+### Way of working
+
+**Decided (30 December 2026):** a tab in the Pre-sales request, between Discovery team and Team scenarios. It suggests how the team should work, using six scores, four suggestions and named owners. Clients never see it. It is based on the course "Adapting Teamwork for AI-Assisted Software Development" (DeepLearning.AI with Microsoft). Don't present it to clients as an official standard.
+
+**1. Score the work.** Each score goes from 1 to 5. Nothing is chosen in advance.
+
+| Score | 1 means | 5 means |
+|---|---|---|
+| Blast radius: how much damage can a mistake do? | Nobody depends on it | Legal, financial or safety damage |
+| Team breadth: specialists or generalists? | Each person covers one skill | Each person covers many |
+| Coupling: can the work be split? | Independent slices | One tightly joined block |
+| Urgency: speed or quality first? | No fixed date | A date that cannot move |
+| Spec ambiguity: is "done" clear? | Written rules exist | Nobody can say yet |
+| Reversibility: what does undoing cost? | Permanent | Undone in minutes |
+
+**2. Read the suggestions.** Code calculates them; AI does not. **The limits below are proposed.** They were inferred from the course, whose exact borders were not available, so they belong in Admin settings.
+
+| Suggestion | Options | Proposed limits |
+|---|---|---|
+| Team | Squad, partnership or builders | Squad if blast radius is 4 or more, or breadth is 2 or less. Builders if blast radius is 2 or less and breadth is 4 or more. Otherwise partnership |
+| Collaboration | Sequential, parallel or co-authoring | Sequential if coupling is 3 or less and urgency is 2 or less. Otherwise parallel if coupling is 2 or less, and co-authoring if it is higher |
+| Process | What guides the building: prompts, mockups, a spec, behavior cases or tests | Ambiguity 3: behavior cases. Ambiguity 1 or 2: mockups if reversibility is 3 or more, otherwise tests first. Ambiguity 4 or 5: prompts if reversibility is 4 or more, otherwise a spec |
+| AI's role | AI decides, AI proposes, or people decide | People decide if blast radius is 4 or more, or reversibility is 2 or less. AI decides if blast radius is 2 or less and reversibility is 4 or more. Otherwise AI proposes and a person approves |
+
+A suggestion starts a conversation. Pre-sales can choose something else and note why. **Proposed:** no suggestion changes hours, weeks or price by itself.
+
+**3. Name the owners, with a light RACI.** RACI says who does the work (Responsible), who answers for it (Accountable), who gives an opinion before (Consulted) and who hears about it after (Informed).
+
+- It has six to eight decisions, not tasks. **Proposed list:** what gets built, architecture, which data the AI may see, whether the AI's answers are good enough, when testing is finished, release, and undoing a release.
+- Each row has exactly one Accountable, always a person and never the AI.
+- Project Hub drafts it from the team in the scenario, and Pre-sales corrects it. It shows positions, not names.
+- Saving stays off, and says why, while a decision has nobody Accountable.
+- With a team of two or three, skip the RACI and name one lead per stage.
+- **Proposed:** review it when the team or scenario changes, and hand it to the delivery team with the request.
 
 ### What the client sees
 
@@ -355,6 +411,7 @@ erDiagram
     PIECE ||--o{ PIECE_POSITION : "is built by"
     PROJECT ||--o{ REQUEST : "is sent as"
     REQUEST ||--o| ESTIMATE : gets
+    ESTIMATE ||--o| WAY_OF_WORKING : has
     ESTIMATE ||--o{ SCENARIO : compares
     RATE_CARD ||--o{ SCENARIO : prices
     REQUEST ||--o{ RETURNED_VERSION : returns
@@ -369,6 +426,8 @@ erDiagram
 | Request | Number, type, fixed copy of the project, status, history, person in charge | Owner, Pre-sales, Admin |
 | Internal note | Note on a request | Pre-sales, Admin |
 | Estimate, scenario | Positions, % and days, discovery team, team by month, rate card or flat rate, plan | Pre-sales, Admin |
+| Way of working | Six scores with their source and reason, suggestions, choices made, owners and RACI | Pre-sales, Admin |
+| Interview | Questions, answers, and the score or need each one supports | Guide me: owner, plus Pre-sales and Admin once sent. Way of working: Pre-sales, Admin |
 | Returned version | Exactly what was released, by whom and when | Owner, Pre-sales, Admin |
 | Solution | Name, area, type, status, descriptions, pieces, needs, DNA, technologies, likes | Everyone, once published |
 | Solution effort | Real hours and weeks | Pre-sales, Admin |
@@ -456,23 +515,40 @@ class ClientBlueprint(ApiModel):        # never add effort or money here
 
 ## 11. AI
 
-**AI reads and explains. Code decides.** Matching, coverage, hours, prices and dates never come from a model.
+**AI reads, asks and explains. Code decides.** Matching, coverage, hours, prices and dates never come from a model.
 
 | Use | What the AI receives | What it returns | Without AI |
 |---|---|---|---|
 | Read a need | The text and the list of known needs | Need IDs, each with the words it came from | Word rules, or pick from a list |
 | Explain a match | The need and catalog text | One line on why it fits | A sentence built from the covered needs |
 | Suggest DNA scores | A solution's description | A draft that Admin approves | Admin types them |
+| Interview a client in Guide me | The need, chosen context and answers | The next question about the need | Fixed questions for each need, up to three |
+| Interview Pre-sales | The goal, puzzle details and answers, without names | The next question, and a proposed score with the words behind it | Six rows of score buttons |
 | Chat (likely) | The conversation and approved results | Answers and proposed changes | Guide me and search |
 
 **Rules**
 
 - The person always confirms what the AI understood before matching starts.
 - Unknown IDs returned by the model are discarded.
-- Never send names, organizations, rates, prices or requests to the AI.
+- Never send names, organizations, rates, prices or a whole request to the AI. An interview sends only the text listed above.
 - Ask people not to write personal data. This is a reminder, not a control.
 - Prompts are versioned files. The model, time limit and monthly spending limit are settings.
 - One setting turns AI off completely, and the application still works.
+
+### AI interview
+
+**Decided (30 December 2026):** Pre-sales gets a full interview before scoring. Clients get a shorter one in Guide me, only about their need. The AI pushes back on vague or incomplete answers, because the first answer is often the comfortable one.
+
+**Proposed rules for both:**
+
+- **Code picks the topic and the AI words the question.** It asks only what the puzzle, goal or team can't answer, and stops when no answer would change anything.
+- **One question at a time.** Pre-sales gets six at most. Clients get three at most, the limit Guide me already has.
+- **Each challenge gives its reason**, such as a gap, a vague word or a contradiction.
+- **"I don't know" is a useful answer.** It becomes an open question.
+- **The person confirms every score or need**, with their own words shown beside it.
+- **It can be skipped**, and never reads the client's files.
+
+**Risk:** a confident question can push someone toward an answer. Compare scores with and without the interview during the paper trial in section 15.
 
 ### Chat inside Project Hub
 
@@ -525,6 +601,10 @@ Write these first. They protect the rules that would hurt most if broken.
 5. Each request state accepts only its allowed actions, and sending twice creates one request.
 6. Login fails for a wrong issuer, wrong audience, expired token or uninvited person, with both providers.
 7. Everything in release 1 works with AI turned off.
+8. A client response never contains way-of-working scores, suggestions, positions or owners, and the client interview never mentions effort or price.
+9. The same six scores always give the same four suggestions.
+10. A RACI cannot be saved with no Accountable or two in a row, or with the AI as Accountable.
+11. The PO / BA, AI quality engineer and AI Architect join a scenario only under the conditions in section 5.
 
 **How to test**
 
@@ -574,7 +654,7 @@ The value of Project Hub depends on real data. This work can start before the co
 
 1. Solutions with their pieces, status, real hours and weeks.
 2. Positions, % and days for each piece. Start with the pieces used most.
-3. Rate cards for the 31 positions.
+3. Rate cards for the 31 positions, plus PO / BA, AI quality engineer and AI Architect.
 4. Calendar with holidays.
 5. Rules, checked against two or three finished projects.
 6. Organizations, people, roles, and who receives each notice.
@@ -594,11 +674,12 @@ At least two people should hold the Admin role, so the catalog never depends on 
 | **0. Foundation** | Repository, folders, one-command start, CI, empty app deployed to test, database with first migration | A change goes from a pull request to the test site without manual steps |
 | **1. Access** | Microsoft and Google login, invitations, organizations, permissions, audit log | An invited person signs in with either provider, an uninvited one cannot, and access tests pass |
 | **2. Catalog** | Solutions, pieces, needs and templates in Admin, Solutions pages, search, import of real data | Admin publishes a piece and a solution without a developer, and a client finds them |
-| **3. From need to request** | Guide me, AI gateway with fallback, matching, puzzle, review, Idea Blueprint, My projects, send | A client completes the journey to "Submitted", with AI on and off |
-| **4. Pre-sales** | Rate cards, calendar, positions, scenarios, discovery, plan, snapshots, Excel export | A finished project gives the same result as the spreadsheet |
+| **3. From need to request** | Guide me with its short interview, AI gateway with fallback, matching, puzzle, review, Idea Blueprint, My projects, send | A client completes the journey to "Submitted", with AI on and off |
+| **4. Pre-sales** | Rate cards, calendar, positions, the new AI positions, scenarios, discovery, plan, snapshots, Excel export | A finished project gives the same result as the spreadsheet |
 | **5. Return and launch** | Money levels, preview, returned version, email, Home, monitoring, trial with real users | The full journey works between two people in different organizations, and all tests in section 12 pass |
 | **6. Insights and media** | Connections, chosen views, heatmap, missing needs, picture and video upload | A visitor can explain how two solutions connect |
 | **7. Chat** | Chat panel, tools, confirm step, limits | The chat does what Guide me does, and its security tests pass |
+| **8. Way of working** | Pre-sales interview, scores, suggestions, owners and RACI | Pre-sales uses it on real requests, and follows the suggestions or explains why not |
 | **Later** | Microsoft Project export, proposal document, margin and discount, usage limits by plan, optional MCP | Decided one by one |
 
 **Why this order**
@@ -606,6 +687,10 @@ At least two people should hold the Admin role, so the catalog never depends on 
 - Access comes first because adding client separation later means touching every query.
 - The catalog comes before matching because matching needs real pieces.
 - The chat comes late because its tools are services from phases 2 to 5. For an early demo, a chat that only searches can follow phase 3.
+- The new positions belong to phase 4 because they change the team and the price.
+- Way of working comes after release 1 because it needs scenarios to work with. It doesn't depend on phases 6 and 7, so it can come before them.
+
+**Paper trial, before phase 8.** Two people separately score three to five finished projects. Go on if their scores differ by one point at most and the suggestions match what worked. This needs no code and can start now.
 
 **First week**
 
@@ -628,6 +713,9 @@ At least two people should hold the Admin role, so the catalog never depends on 
 | Are position, % and days the right way to estimate a piece? | Phase 4 | Try it with one finished project |
 | Which management percentage is right? The prototype adds 30% in the first range but 15% for project management in scenarios | Phase 4 | Compare both with finished projects |
 | Are the reuse factors and the 20% saving with AI right? | Phase 4 | Same check |
+| Should the 20% saving with AI also apply to testing? | Phase 4 | No, until finished projects confirm it |
+| What % and rates do the three AI positions get? | Phase 4 | Start with the values in section 5 |
+| Should connected pieces make the build longer? Today's formula assumes all pieces overlap. For the sample invoice project it gives 9 weeks, against about 22 if none overlap | Phase 4 | Yes. Set how much with finished projects |
 | Does a large quote need a second approval? | Phase 5 | Not at first |
 | Does a returned version expire? | Phase 5 | Yes, with a date set by Pre-sales |
 | Which Home design to keep? | Phase 5 | Winding path with the puzzle |
@@ -635,6 +723,11 @@ At least two people should hold the Admin role, so the catalog never depends on 
 | Which Insights views to keep? | Phase 6 | Constellation, Shared pieces and Heatmap |
 | Which solution page design: large viewer, small strip or text only? | Phase 6 | Large viewer |
 | Is the chat confirmed, and for which roles? | Phase 7 | Clients first, reusing Guide me |
+| Are the limits behind the four suggestions right? | Phase 8 | Use the paper trial, and the course's exact borders if available |
+| Which finished projects can be used for the paper trial? | Phase 8 | Three to five, of different sizes |
+| Should six extra checks adjust the suggestions? They cover missing skills, new pieces, compliance, testable results, data allowed for AI, and an approver who can judge | Phase 8 | Try the basic version first |
+| May suggestions change the estimate, such as weeks or the AI saving? | Phase 8 | Only when Pre-sales accepts each change |
+| When does a build need an AI engineer? | Phase 8 | Only when an AI piece is new |
 | Usage limits and how the product makes money | Later | Measure real use first |
 
 **Main risks**
@@ -656,6 +749,7 @@ Copy this into `AGENTS.md` or `CLAUDE.md`, and keep that file under two pages.
   only with Leonardo's approval.
 - Clients never receive hours, weeks, team, dates or money unless Pre-sales
   released them.
+- Clients never receive way-of-working scores, suggestions or owners.
 - Sample data is fictional.
 
 ## Architecture
@@ -679,6 +773,9 @@ Copy this into `AGENTS.md` or `CLAUDE.md`, and keep that file under two pages.
 ## AI
 - Only the AI gateway calls the AI provider.
 - AI reads and explains; code calculates scores, hours, prices and dates.
+- In interviews, code picks the topic, AI words the question, and the person
+  confirms each score or need.
+- AI is never Accountable for a decision.
 - Never send names, organizations, rates or prices to the AI.
 - The chat proposes changes; the person confirms them.
 - The app must work with AI turned off.
@@ -705,4 +802,4 @@ Copy this into `AGENTS.md` or `CLAUDE.md`, and keep that file under two pages.
 - When an open decision is made, move it to its section, label it **Decided** and add the date.
 - When code and plan disagree, fix one of them in the same pull request.
 - Explain larger technical choices in a short record in `docs/adr/`.
-- Keep a glossary in `docs/glossary.md` with one meaning for each word, starting with piece, need, puzzle, solution, scenario, Idea Blueprint and returned version.
+- Keep a glossary in `docs/glossary.md` with one meaning for each word, starting with piece, need, puzzle, solution, scenario, Idea Blueprint, returned version and way of working.
